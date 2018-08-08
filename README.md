@@ -1,6 +1,6 @@
 The latest version of this document can be found at wiki.
 
-* https://github.com/neutrinolabs/xrdp/wiki/How-to-set-up-audio-redirection
+* https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README
 
 # Overview
 xrdp supports audio redirection using PulseAudio, which is a sound system for
