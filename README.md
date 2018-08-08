@@ -21,6 +21,10 @@ out your pulseaudio version executing the following command:
 
     pulseaudio --version
 
+or
+
+    pkg-config --modversion libpulse
+
 # How to build
 
 ## Debian 9 / Ubuntu
@@ -66,11 +70,11 @@ command. Download the tarball of the pulseaudio version that you have.
 
 * https://freedesktop.org/software/pulseaudio/releases/
 
-After downloading the tarball, extact the tarball and `cd` into the source
+After downloading the tarball, extract the tarball and `cd` into the source
 directory, then run `./configure`.
 
     wget https://freedesktop.org/software/pulseaudio/releases/pulseaudio-11.1.tar.xz
-    tar xf pulseaudio-11.1.tar.gz
+    tar xf pulseaudio-11.1.tar.xz
     cd pulseaudio-11.1
     ./configure
 
