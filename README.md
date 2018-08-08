@@ -91,25 +91,17 @@ Finally, let's build xrdp source / sink modukes. You'll have two .so files `modu
 
 # Install
 
-Install process is not distro specific except for install destination. Install
-built two .so files into the pulseaudio modules directory. Typically,
-`/usr/lib/pulse-11.1/modules` for Debian, `/usr/lib64/pulse-10.0/modules` for
-CentOS 7. Other distro might have different path. Find out the right path and
-version that matches your distro/system.
+Just `make install` should install built modules to the correct directory.
 
-Look into the directory with `ls` command. You'll see lots of `module-*.so`
-files. There's the place! now `cd` to `pulseaudio-modules` directory and copy them.
+You can confirm if the modules properly installed by folowing command:
+```
+ls $(pkg-config --variable=modlibexecdir libpulse)
+```
 
-    cd pulseaudio-module-xrdp
-    for f in *.so; do install -s -m 644 $f /usr/lib/pulse-11.1/modules; done
+If you can see lots of `module-*.so` and `module-xrdp-sink.so`, `module-xrdp-source.so`,
+PulseAudio modules should be properly built and installed
 
-This command is equivalent to following:
-
-    install -s -m 644 module-xrdp-sink.so /usr/lib/pulse-11.1/modules
-    install -s -m 644 module-xrdp-source.so /usr/lib/pulse-11.1/modules
-
-Well done! Pulseaudio modules should be properly built and installed.
-
+Enjoy!
 
 # See if it works
 
