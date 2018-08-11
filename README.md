@@ -5,7 +5,8 @@ The latest version of this document can be found at wiki.
 
 # Overview
 xrdp implements Audio Output redirection using PulseAudio, which is a sound system used on POSIX operating systems. 
-This server to client audio redirection is implemented as per **Remote Desktop Procol: Audio Output Virtual Channel Extension [[MS-RDPEA]](https://msdn.microsoft.com/en-us/library/cc240933.aspx)** specs, which means its interoperable with aby RDP client which implements it (most of them including: MS RDP clients, FreeRDP).
+
+The server to client audio redirection is implemented as per **Remote Desktop Procol: Audio Output Virtual Channel Extension [[MS-RDPEA]](https://msdn.microsoft.com/en-us/library/cc240933.aspx)** specs, which means its inter operable with any RDP client which implements it (most of them including: MS RDP clients, FreeRDP).
 
 However, our Microphone redirection (client to server) implementation is proprietary and doesn't implements the [[MS-RDPEAI]](https://msdn.microsoft.com/en-us/library/dd342521.aspx) specs. Its only supported by the following clients: NeutrinoRDP client and rdesktop.
 
