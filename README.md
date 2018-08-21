@@ -4,18 +4,28 @@ The latest version of this document can be found at wiki.
 
 
 # Overview
-xrdp implements Audio Output redirection using PulseAudio, which is a sound system used on POSIX operating systems. 
+xrdp implements Audio Output redirection using PulseAudio, which is a sound
+system used on POSIX operating systems.
 
-The server to client audio redirection is implemented as per **Remote Desktop Procol: Audio Output Virtual Channel Extension [[MS-RDPEA]](https://msdn.microsoft.com/en-us/library/cc240933.aspx)** specs, which means its inter operable with any RDP client which implements it (most of them including: MS RDP clients, FreeRDP).
+The server to client audio redirection is implemented as per **Remote Desktop
+Protocol: Audio Output Virtual Channel Extension
+[[MS-RDPEA]](https://msdn.microsoft.com/en-us/library/cc240933.aspx)** specs,
+which means it is interoperable with any RDP client which implements it
+(most of them including: MS RDP clients, FreeRDP).
 
-However, our Microphone redirection (client to server) implementation is proprietary and doesn't implements the [[MS-RDPEAI]](https://msdn.microsoft.com/en-us/library/dd342521.aspx) specs. Its only supported by the following clients: NeutrinoRDP client and rdesktop.
+However, our Microphone redirection (client to server) implementation is
+proprietary and doesn't implement the
+[[MS-RDPEAI]](https://msdn.microsoft.com/en-us/library/dd342521.aspx)
+specs. Its only supported by the following clients so far: NeutrinoRDP client
+and rdesktop.
 
 Here is how to build pulseaudio modules for your distro, so you can have audio
 support through xrdp.
 
-In this instruction, pulseaudio version is **11.1**. You need to **replace the version
-number in this instruction** if your environment has different versions. You can find
-out your pulseaudio version executing the following command:
+In this instruction, pulseaudio version is **11.1**. You need to **replace the
+version number in this instruction** if your environment has different
+versions. You can find out your pulseaudio version executing the following
+command:
 
     pulseaudio --version
 
@@ -27,7 +37,7 @@ or
 
 ## Debian 9 / Ubuntu
 
-This instruction also should be applicable to Ubuntu family.
+This instruction also should be applicable to the Ubuntu family.
 
 ### Prerequisites
 
@@ -43,7 +53,7 @@ Install pulseaudio and requisite packages to build pulseaudio.
     apt install pulseaudio
     apt build-dep pulseaudio
 
-Fetch the pulseaudio source . You'll see `pulseaudio-11.1` directory in your
+Fetch the pulseaudio source. You'll see `pulseaudio-11.1` directory in your
 current directory.
 
     apt source pulseaudio
@@ -53,8 +63,8 @@ Enter into the directory and build the pulseaudio package.
     cd pulseaudio-11.1
     ./configure
 
-Finally, let's build xrdp source / sink modukes. You'll have two .so files `module-xrdp-sink.so` and
-`module-xrdp-source.so`.
+Finally, let's build xrdp source / sink modukes. You'll have two .so files
+`module-xrdp-sink.so` and `module-xrdp-source.so`.
 
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
@@ -79,8 +89,8 @@ directory, then run `./configure`.
 If additional packages are required to run `./configure`, install requisite
 packages depending on your environment.
 
-Finally, let's build xrdp source / sink modukes. You'll have two .so files `module-xrdp-sink.so` and
-`module-xrdp-source.so`.
+Finally, let's build xrdp source / sink modukes. You'll have two .so files
+`module-xrdp-sink.so` and `module-xrdp-source.so`.
 
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
@@ -91,13 +101,14 @@ Finally, let's build xrdp source / sink modukes. You'll have two .so files `modu
 
 Just `make install` should install built modules to the correct directory.
 
-You can confirm if the modules properly installed by folowing command:
+You can confirm if the modules properly installed by following command:
 ```
 ls $(pkg-config --variable=modlibexecdir libpulse)
 ```
 
-If you can see lots of `module-*.so` and `module-xrdp-sink.so`, `module-xrdp-source.so`,
-PulseAudio modules should be properly built and installed
+If you can see lots of `module-*.so` and `module-xrdp-sink.so`,
+`module-xrdp-source.so`, PulseAudio modules should be properly built and
+installed.
 
 Enjoy!
 
