@@ -63,7 +63,7 @@ Enter into the directory and build the pulseaudio package.
     cd pulseaudio-11.1
     ./configure
 
-Finally, let's build xrdp source / sink modukes. You'll have two .so files
+Finally, let's build xrdp source / sink modules. You'll have two .so files
 `module-xrdp-sink.so` and `module-xrdp-source.so`.
 
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
@@ -89,7 +89,7 @@ directory, then run `./configure`.
 If additional packages are required to run `./configure`, install requisite
 packages depending on your environment.
 
-Finally, let's build xrdp source / sink modukes. You'll have two .so files
+Finally, let's build xrdp source / sink modules. You'll have two .so files
 `module-xrdp-sink.so` and `module-xrdp-source.so`.
 
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
