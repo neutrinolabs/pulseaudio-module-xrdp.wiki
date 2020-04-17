@@ -73,6 +73,26 @@ Finally, let's build xrdp source / sink modules. You'll have two .so files
     ./bootstrap && ./configure PULSE_DIR=/path/to/pulseaudio-11.1
     make
 
+### Notes 
+
+Ubuntu 18.04 with xrdp 0.9.5 will not have ```xrdp-sink``` device appear unless ```/etc/xrdp/pulse/default.pa``` is replaced with the following content:
+```
+.nofail
+.fail
+load-module module-augment-properties
+load-module module-always-sink
+.ifexists /usr/lib/pulse-11.1/modules/module-xrdp-sink.so
+load-module /usr/lib/pulse-11.1/modules/module-xrdp-sink.so
+.endif
+.ifexists /usr/lib/pulse-11.1/modules/module-xrdp-source.so
+load-module /usr/lib/pulse-11.1/modules/module-xrdp-source.so
+.endif
+load-module module-native-protocol-unix
+```
+Check your xrdp version ```sudo stdbuf -o0  xrdp -v | grep Version```
+More information [here - xrdp issue 1013](https://github.com/neutrinolabs/xrdp/issues/1013).
+
+
 ## CentOS 7.x (7.5 or later requires this build procedure)
 
 ### Prerequisites
