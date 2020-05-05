@@ -46,7 +46,7 @@ This instruction also should be applicable to the Ubuntu family.
 Some build tools and package development tools are required. Make sure install
 the tools.
 
-    apt install build-essential dpkg-dev
+    apt install build-essential dpkg-dev libpulse-dev
 
 ### Prepare & build
 
