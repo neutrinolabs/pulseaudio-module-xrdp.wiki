@@ -46,14 +46,14 @@ This instruction also should be applicable to the Ubuntu family.
 Some build tools and package development tools are required. Make sure install
 the tools.
 
-    apt install build-essential dpkg-dev libpulse-dev
+    sudo apt install build-essential dpkg-dev libpulse-dev
 
 ### Prepare & build
 
 Install pulseaudio and requisite packages to build pulseaudio.
 
-    apt install pulseaudio
-    apt build-dep pulseaudio
+    sudo apt install pulseaudio
+    sudo apt build-dep pulseaudio
 
 Fetch the pulseaudio source. You'll see `pulseaudio-11.1` directory in your
 current directory.
