@@ -1,3 +1,6 @@
+# General note
+For some reason, CentOS 8.4.2105 does not package all of the development RPMs required to build pulseaudio. This makes this process far more complex than it needs to be, as you will also need to build pulseaudio dependencies before building pulseaudio. It is hoped that this will be resolved in future CentOS releases.
+
 # Prerequisites
 
 Some build tools and package development tools are required. Make sure install
@@ -14,7 +17,7 @@ Install pulseaudio and requisite packages to build pulseaudio.
     sudo dnf install pulseaudio pulseaudio-libs pulseaudio-libs-devel
     sudo dnf builddep pulseaudio
 
-The last of these commands may fail, as CentOS does not package some of the modules needed to completely build pulseaudio. On 8.4, the following packages are required. Each of the dropdowns here contains the commands to build and install the required package from source.
+The last of these commands fails on CentOS 8.4.2105 - see the note above.On this version, the following packages are required. Each of the dropdowns here contains the commands to build and install the required package from source. You may alternatively download a binary from an alternative respository that you trust.
 
 <details>
 <summary>sbc-devel</summary>
@@ -37,6 +40,21 @@ rpmbuild -bb --noclean ~/rpmbuild/SPECS/libatomic_ops.spec
 sudo dnf install ~/rpmbuild/RPMS/$(uname -p)/libatomic_ops-static-*.el8.*.rpm
 </pre>
 </details>
+
+<details>
+<summary>webrtc-audio-processing</summary>
+<pre>
+sudo dnf builddep webrtc-audio-processing
+dnf download --source webrtc-audio-processing
+rpm --install webrtc-audio-processing-*.el8.src.rpm
+rpmbuild -bb --noclean ~/rpmbuild/SPECS/webrtc-audio-processing.spec
+sudo dnf install ~/rpmbuild/RPMS/$(uname -p)/webrtc-audio-processing-devel-*.el8.*.rpm
+</pre>
+</details>
+
+Now you can re-execute this command to install all the remaining pulseaudio dependencies:-
+
+    sudo dnf builddep pulseaudio
 
 Fetch the pulseaudio source and extract. You'll see `~/rpmbuild/BUILD/
 
