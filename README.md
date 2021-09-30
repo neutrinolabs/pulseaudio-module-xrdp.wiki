@@ -38,6 +38,7 @@ or
 # How to build
 - [Debian 9 / Ubuntu](Build-on-Debian-9---Ubuntu)
 - [CentOS 7.x](Build-on-CentOS-7.x)
+- [CentOS 8.x](Build-on-CentOS-8.x)
 - [Other Distro](Build-on-other-distro)
 
 # Install
