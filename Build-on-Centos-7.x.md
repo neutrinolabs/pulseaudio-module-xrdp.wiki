@@ -13,8 +13,8 @@ the tools.
 
 Install pulseaudio and requisite packages to build pulseaudio.
 
-    yum install pulseaudio pulseaudio-libs pulseaudio-libs-devel
-    yum-builddep pulseaudio
+    sudo yum install pulseaudio pulseaudio-libs pulseaudio-libs-devel
+    sudo yum-builddep pulseaudio
 
 Fetch the pulseaudio source and extract. You'll see `~/rpmbuild/BUILD/
 
