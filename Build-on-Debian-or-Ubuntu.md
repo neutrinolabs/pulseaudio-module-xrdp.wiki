@@ -1,5 +1,3 @@
-This instruction also should be applicable to the Ubuntu family.
-
 # Prerequisites
 
 Some build tools and package development tools are required. Make sure install
