@@ -3,7 +3,7 @@
 Some build tools and package development tools are required. Make sure install
 the tools.
 
-    sudo apt install build-essential dpkg-dev libpulse-dev
+    sudo apt install build-essential dpkg-dev libpulse-dev git
 
 # Prepare & build
 
