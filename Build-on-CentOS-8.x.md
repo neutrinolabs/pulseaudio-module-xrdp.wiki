@@ -3,6 +3,8 @@ This process has been tested on the following operating systems:-
 - CentOS 8.4.2105
 - Fedora 34
 
+Although CentOS is used here, any of the other RHEL clones should work in a very similar way.
+
 To build the xrdp pulseaudio module, we need access to the `pulseaudio` sources and configuration files. This is because the xrdp pulseaudio module makes use of internal `pulseaudio` interfaces. The simplest known way to obtain all of this is to build `pulseaudio` on the target machine.
 
 We use the `mock` tool to build `pulseaudio`. This allows us to get the `pulseaudio` sources and configuration simply, and also allows the developer to clean up easily after building the module. It also allows developers to use (for example) a Fedora workstation to build a CentOS 8 module if this is desired.
@@ -20,6 +22,7 @@ It is assumed that you will be building and installing the package using an exis
 Use these commands to install the `mock` package, and add the current user to the `mock` group:-
 
 ```
+sudo dnf install epel-release  ; # Not needed for Fedora
 sudo dnf install mock
 sudo usermod -a -G mock $USER
 ```
@@ -52,7 +55,7 @@ Download the source RPMs you need to build `pulseaudio`, and build them together
    mock ./pulseaudio-*.src.rpm
    ```
 
-The last command can take a while to execute. Allows 20-30 minutes on a slow machine.
+The last command can take a while to execute. Allow 10-15 minutes on a slow machine for CentOS 8, and around twice that for Fedora.
 
 The build is made in a sub-directory of `/var/lib/mock`. This can be fairly deep, so is best located with a `find` command:-
 
@@ -71,7 +74,7 @@ PULSE_DIR=/var/lib/mock/epel-8-x86_64/root/builddir/build/BUILD/pulseaudio-14.0
 Finally, let's build xrdp source / sink modules. You'll have two .so files
 `module-xrdp-sink.so` and `module-xrdp-source.so`.
 
-    sudo dnf install autoconf automake libtool libtool-ltdl-devel pulseaudio-libs-devel git
+    sudo dnf install autoconf automake make libtool libtool-ltdl-devel pulseaudio-libs-devel git
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
     ./bootstrap && ./configure PULSE_DIR=$PULSE_DIR
@@ -83,4 +86,5 @@ You can clean up the build machine completely if required:-
 2. Use `mock --clean` to remove the `mock` chroot
 3. Delete the `xrdp-tmp` directory
 4. Remove the user from the `mock` group
-5. Remove the mock RPM.
+5. Remove the `mock` RPM.
+6. (For CentOS 8.x) Remove the `epel-release` RPM.
