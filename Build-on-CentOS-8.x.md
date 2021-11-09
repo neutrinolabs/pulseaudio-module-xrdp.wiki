@@ -1,7 +1,6 @@
 # General notes
 This process has been tested on the following operating systems:-
 - CentOS 8.4.2105
-- Fedora 34
 
 Although CentOS is used here, any of the other RHEL clones should work in a very similar way.
 
@@ -22,7 +21,7 @@ It is assumed that you will be building and installing the package using an exis
 Use these commands to install the `mock` package, and add the current user to the `mock` group:-
 
 ```
-sudo dnf install epel-release  ; # Not needed for Fedora
+sudo dnf install epel-release
 sudo dnf install mock
 sudo usermod -a -G mock $USER
 ```
@@ -44,18 +43,12 @@ cd xrdp-tmp
 
 Download the source RPMs you need to build `pulseaudio`, and build them together:-
 
-- CentOS 8.x
-   ```
-   dnf download --source pulseaudio sbc libatomic_ops webrtc-audio-processing
-   mock --chain ./sbc-*.src.rpm ./libatomic_ops-*.src.rpm ./webrtc-audio-processing-*.src.rpm ./pulseaudio-*.src.rpm
-   ```
-- Others
-   ```
-   dnf download --source pulseaudio
-   mock ./pulseaudio-*.src.rpm
-   ```
+```
+ dnf download --source pulseaudio sbc libatomic_ops webrtc-audio-processing
+ mock --chain ./sbc-*.src.rpm ./libatomic_ops-*.src.rpm ./webrtc-audio-processing-*.src.rpm ./pulseaudio-*.src.rpm
+ ```
 
-The last command can take a while to execute. Allow 10-15 minutes on a slow machine for CentOS 8, and around twice that for Fedora.
+The last command can take a while to execute. Allow 10-15 minutes on a slow machine.
 
 The build is made in a sub-directory of `/var/lib/mock`. This can be fairly deep, so is best located with a `find` command:-
 
@@ -87,4 +80,4 @@ You can clean up the build machine completely if required:-
 3. Delete the `xrdp-tmp` directory
 4. Remove the user from the `mock` group
 5. Remove the `mock` RPM.
-6. (For CentOS 8.x) Remove the `epel-release` RPM.
+6. Remove the `epel-release` RPM.
