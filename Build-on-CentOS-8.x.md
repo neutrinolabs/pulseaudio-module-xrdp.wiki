@@ -72,6 +72,7 @@ Finally, let's build xrdp source / sink modules. You'll have two .so files
     cd pulseaudio-module-xrdp
     ./bootstrap && ./configure PULSE_DIR=$PULSE_DIR
     make
+    sudo make install
 
 # Cleaning up
 You can clean up the build machine completely if required:-
