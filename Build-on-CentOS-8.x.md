@@ -74,6 +74,9 @@ Finally, let's build xrdp source / sink modules. You'll have two .so files
     make
     sudo make install
 
+# Installation
+See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
+
 # Cleaning up
 You can clean up the build machine completely if required:-
 1. Undo the last DNF installation action (installing the build packages) with `dnf history undo last`
