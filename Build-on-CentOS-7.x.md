@@ -34,3 +34,5 @@ Finally, let's build xrdp source / sink modules. You'll have two .so files
     ./bootstrap && ./configure PULSE_DIR=~/rpmbuild/BUILD/pulseaudio-10.0
     make
 
+# Installation
+See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
