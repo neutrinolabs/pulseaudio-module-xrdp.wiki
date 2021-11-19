@@ -57,3 +57,6 @@ Run the required convenience script. As this uses `sudo`, you may be prompted on
 
     ./bootstrap && ./configure PULSE_DIR=~/pulseaudio.src
     make
+
+# Installation
+See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
