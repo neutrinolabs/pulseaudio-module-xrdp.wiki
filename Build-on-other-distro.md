@@ -4,14 +4,16 @@ command. Download the tarball of the pulseaudio version that you have.
 * https://freedesktop.org/software/pulseaudio/releases/
 
 After downloading the tarball, extract the tarball and `cd` into the source
-directory, then run `./configure`.
+directory, then run `./configure` (pulseaudio versions before 15), or `meson build`
+(pulseaudio version 15 and later)
 
-    wget https://freedesktop.org/software/pulseaudio/releases/pulseaudio-11.1.tar.xz
-    tar xf pulseaudio-11.1.tar.xz
-    cd pulseaudio-11.1
-    ./configure
+    VERSION=11.1  ;# Replace '11.1' with the version of pulseaudio you have
+    wget https://freedesktop.org/software/pulseaudio/releases/pulseaudio-$VERSION.tar.xz
+    tar xf pulseaudio-$VERSION.tar.xz
+    cd pulseaudio-$VERSION
+    meson build  ; # Use './configure' instead for PA versions < 15
 
-If additional packages are required to run `./configure`, install requisite
+If additional packages are required to run `./configure` or `meson build`, install requisite
 packages depending on your environment.
 
 Finally, let's build xrdp source / sink modules. You'll have two .so files
@@ -19,5 +21,8 @@ Finally, let's build xrdp source / sink modules. You'll have two .so files
 
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
-    ./bootstrap && ./configure PULSE_DIR=/path/to/pulseaudio-11.1
+    ./bootstrap && ./configure PULSE_DIR=/path/to/pulseaudio-$VERSION
     make
+
+# Installation
+See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
