@@ -1,7 +1,7 @@
 # General notes
 This process has been tested on the following operating systems:-
 - Fedora 34
-- Fedora 35 (needs PR [#68](/neutrinolabs/pulseaudio-module-xrdp/pull/68))
+- Fedora 35 (Needs release 0.6)
 
 **Pipewire is not directly supported.** You will need to use pulseaudio to get sound in and out of your xrdp sessions.
 
