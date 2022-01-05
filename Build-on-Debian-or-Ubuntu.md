@@ -26,15 +26,16 @@ This process is much slower than calling `install_pulseaudio_sources_apt.sh`, pa
 In general, this is the script to use. This document assumes you are using this script.
 
 # Build process
-## Prerequisites
-The user you are using must have `sudo` access.
+## Prerequisites and assumptions
+- The user you are using must have `sudo` access.
+- These instructions assume you are working in the user's home directory. They have not been tested in other locations.
+- Some build tools and package development tools are required to build the pulseaudio module itself. Make sure these tools are installed:-
 
-Some build tools and package development tools are required to build the pulseaudio module itself. Make sure these tools are installed:-
-
-    sudo apt install build-essential dpkg-dev libpulse-dev git
+    `sudo apt install build-essential dpkg-dev libpulse-dev git autoconf libtool`
 
 ## Obtaining the pulseaudio module
  
+    cd ~
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
 
@@ -43,7 +44,7 @@ Some build tools and package development tools are required to build the pulseau
 Run the required convenience script. As this uses `sudo`, you may be prompted once or twice for your password:-
    <pre>
    $ <b>scripts/install_pulseaudio_sources_apt_wrapper.sh </b>
-   - Creating bionic build root. Log file in /var/tmp/pa-build-mjb-debootstrap.log
+   - Creating focal build root. Log file in /var/tmp/pa-build-xuser-debootstrap.log
    [sudo] password for xuser: <b>&lt;enter password&gt;</b>
    - Creating schroot config file /etc/schroot/chroot.d/pa-build-xuser.conf
    - Copying /etc/apt/sources.list to the root
