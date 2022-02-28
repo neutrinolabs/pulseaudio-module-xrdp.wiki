@@ -9,7 +9,11 @@ Step 1 is a complicated process. For Debian/Ubuntu however, some convenience scr
 **The internal files obtained from step 1 are OS-version specific. If your version of pulseaudio is changed during a significant upgrade, you may need to re-run the entire process.**
 
 ## Convenience scripts
+The convenience scripts can be found in the top-level `scripts` directory of the distribution.
+
 By default, running either of these scripts results in the pulseaudio development files being written to `~/pulseaudio.src`.
+
+If you are running a release version of this software, be aware that later versions of the scripts may be available on the master development branch.
 
 ### scripts/install_pulseaudio_sources_apt.sh
 This is a low-level script which gets hold of the required pulseaudio development files by installing the pulseaudio server and configuring it
@@ -24,6 +28,8 @@ This is a higher-level script which calls `install_pulseaudio_sources_apt.sh` in
 This process is much slower than calling `install_pulseaudio_sources_apt.sh`, particularly on machines using older hard drive technology. However, it doesn't pollute the hard drive with dependencies you may never need again.
 
 In general, this is the script to use. This document assumes you are using this script.
+
+Some platforms may require parameters to be passed to this script. If you get messages about missing packages, this may apply to you. See [below](#building-on-some-debian-derivatives) for more details.
 
 # Build process
 ## Prerequisites and assumptions
@@ -61,3 +67,12 @@ Run the required convenience script. As this uses `sudo`, you may be prompted on
 
 # Installation
 See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
+
+# Building on some Debian derivatives
+When using the `install_pulseaudio_sources_apt_wrapper.sh` script, it may be necessary to tell the script which mirror and keyfile to use to obtain packages.
+
+The following systems are known to require additional parameters to use this script successfully.
+
+|System           | Derived from?   | Use this command|
+|:----------------|:----------------|:----------------|
+| Raspberry PI OS | Debian bullseye | <pre>./install_pulseaudio_sources_apt_wrapper.sh \\<br />    --mirror=http://raspbian.raspberrypi.org/raspbian \\<br />   --keyring=/etc/apt/trusted.gpg</pre> |
