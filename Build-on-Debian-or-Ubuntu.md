@@ -13,7 +13,7 @@ The convenience scripts can be found in the top-level `scripts` directory of the
 
 By default, running either of these scripts results in the pulseaudio development files being written to `~/pulseaudio.src`.
 
-If you are running a release version of this software, be aware that later versions of the scripts may be available on the master development branch.
+**If you are running a release version of this software, be aware that later versions of the scripts may be available on the master development branch.**
 
 ### scripts/install_pulseaudio_sources_apt.sh
 This is a low-level script which gets hold of the required pulseaudio development files by installing the pulseaudio server and configuring it
@@ -69,10 +69,13 @@ Run the required convenience script. As this uses `sudo`, you may be prompted on
 See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
 
 # Building on some Debian derivatives
-When using the `install_pulseaudio_sources_apt_wrapper.sh` script, it may be necessary to tell the script which mirror and keyfile to use to obtain packages.
+Some derivatives of Debian or Ubuntu use either their own mirrors (e.g. Raspberry PI OS), or their own distribution codenames (e.g. Linux Mint).
+
+When using the `install_pulseaudio_sources_apt_wrapper.sh` script, it may be necessary to tell the script which mirror (and keyfile) to use to obtain packages, or the codename of the base distribution.
 
 The following systems are known to require additional parameters to use this script successfully.
 
 |System           | Derived from?   | Use this command|
 |:----------------|:----------------|:----------------|
 | Raspberry PI OS | Debian bullseye | <pre>./install_pulseaudio_sources_apt_wrapper.sh \\<br />    --mirror=http://raspbian.raspberrypi.org/raspbian \\<br />   --keyring=/etc/apt/trusted.gpg</pre> |
+| Linux Mint 20.04 (uma) | Ubuntu Focal | <pre>./install_pulseaudio_sources_apt_wrapper.sh \\<br />    --suite=focal</pre> |
