@@ -65,7 +65,7 @@ Run the required convenience script. As this uses `sudo`, you may be prompted on
 ## Build the xrdp pulseaudio module
 
     ./bootstrap && ./configure PULSE_DIR=~/pulseaudio.src 
-    #Note if you have the deb do instead `./configure PULSE_DIR=/opt/pulseaudio-headers-xrdb/`
+    #Note if you have the deb do instead ./configure PULSE_DIR=/opt/pulseaudio-headers-xrdb/
     make
 
 # Installation
