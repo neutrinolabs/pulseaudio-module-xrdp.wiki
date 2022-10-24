@@ -9,7 +9,7 @@ Step 1 is a complicated process. For Debian/Ubuntu however, some convenience scr
 **The internal files obtained from step 1 are OS-version specific. If your version of pulseaudio is changed during a significant upgrade, you may need to re-run the entire process.**
 
 ## Convenience scripts
-Note, you can skip the process if you install the deb from [here](https://github.com/lnee94/pulseaudio-headers-xrdb/releases/tag/v1.0). so you do don't have to run the script
+Note, you can skip the process if you install the deb from [here](https://github.com/lnee94/pulseaudio-headers-xrdb/releases/tag/v1.0), so you do not have to run the script
 
 The convenience scripts can be found in the top-level `scripts` directory of the distribution.
 
