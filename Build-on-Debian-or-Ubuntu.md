@@ -8,9 +8,10 @@ Step 1 is a complicated process. For Debian/Ubuntu however, some convenience scr
 
 **The internal files obtained from step 1 are OS-version specific. If your version of pulseaudio is changed during a significant upgrade, you may need to re-run the entire process.**
 
-## Convenience scripts
-Note, you can skip the process if you install the deb from [here](https://github.com/lnee94/pulseaudio-headers-xrdb/releases/tag/v1.0), so you do not have to run the script
+See also these 3rd part repositories which contain files which may make the process easier for you. These repositories are not affiliated to this project:-
+- https://github.com/lnee94/pulseaudio-headers-xrdb
 
+## Convenience scripts
 The convenience scripts can be found in the top-level `scripts` directory of the distribution.
 
 By default, running either of these scripts results in the pulseaudio development files being written to `~/pulseaudio.src`.
@@ -41,13 +42,13 @@ Some platforms may require parameters to be passed to this script. If you get me
 
     `sudo apt install build-essential dpkg-dev libpulse-dev git autoconf libtool`
 
-## Obtaining the pulseaudio module Skipable if you installed the deb
+## Obtaining the pulseaudio module
  
     cd ~
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
 
-## Getting the internal pulseaudio development files Skipable if you installed the deb
+## Getting the internal pulseaudio development files
 
 Run the required convenience script. As this uses `sudo`, you may be prompted once or twice for your password:-
    <pre>
@@ -65,7 +66,6 @@ Run the required convenience script. As this uses `sudo`, you may be prompted on
 ## Build the xrdp pulseaudio module
 
     ./bootstrap && ./configure PULSE_DIR=~/pulseaudio.src 
-    #Note if you have the deb do instead ./configure PULSE_DIR=/opt/pulseaudio-headers-xrdb/
     make
 
 # Installation
