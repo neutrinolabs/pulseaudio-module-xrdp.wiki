@@ -64,10 +64,14 @@ Run the required convenience script. As this uses `sudo`, you may be prompted on
    </pre>
 
 ## Build the xrdp pulseaudio module
-
+If you use Debian/Ubuntu's default shell, run following commands:
+    
     ./bootstrap && ./configure PULSE_DIR=~/pulseaudio.src 
     make
+If you use [`zsh`](https://unix.stackexchange.com/questions/373519/expansion-of-tilde-in-zsh), run following commands:
 
+    ./bootstrap && ./configure PULSE_DIR=$HOME/pulseaudio.src
+    make
 # Installation
 See the [README](https://github.com/neutrinolabs/pulseaudio-module-xrdp/wiki/README#install) for installation instructions.
 
