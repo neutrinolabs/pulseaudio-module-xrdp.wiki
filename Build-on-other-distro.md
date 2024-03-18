@@ -17,7 +17,7 @@ If additional packages are required to run `./configure` or `meson build`, insta
 packages depending on your environment.
 
 Finally, let's build xrdp source / sink modules. You'll have two .so files
-`module-xrdp-sink.so` and `module-xrdp-source.so`.
+`module-xrdp-sink.so` and `module-xrdp-source.so`. PULSE_DIR must be an absolute path (i.e. no ../)
 
     git clone https://github.com/neutrinolabs/pulseaudio-module-xrdp.git
     cd pulseaudio-module-xrdp
