@@ -40,7 +40,7 @@ Some platforms may require parameters to be passed to this script. If you get me
 - These instructions assume you are working in the user's home directory. They have not been tested in other locations.
 - Some build tools and package development tools are required to build the pulseaudio module itself. Make sure these tools are installed:-
 
-    `sudo apt install build-essential dpkg-dev libpulse-dev git autoconf libtool`
+    `sudo apt install build-essential dpkg-dev libpulse-dev git autoconf libtool libltdl-dev`
 
 ## Obtaining the pulseaudio module
  
