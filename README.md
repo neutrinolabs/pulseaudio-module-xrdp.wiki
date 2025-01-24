@@ -41,7 +41,7 @@ More detail is available on the linked pages below.
 - [Other Distro](Build-on-other-distro)
 
 # Install
-One the modules have been built, `sudo make install` should do the following:-
+Once the modules have been built, `sudo make install` should do the following:-
 - Install the modules to the correct directory
 - Install a script `load_pa_modules.sh` to load the modules when a
   session is started.
