@@ -45,7 +45,8 @@ Download the source RPMs you need to build `pulseaudio`, and build them together
 
 ```
  dnf download --source pulseaudio sbc libatomic_ops webrtc-audio-processing
- mock --chain ./sbc-*.src.rpm ./libatomic_ops-*.src.rpm ./webrtc-audio-processing-*.src.rpm ./pulseaudio-*.src.rpm
+ mock -r rhel-8-x86_64 --chain ./sbc-*.src.rpm ./libatomic_ops-*.src.rpm ./webrtc-audio-processing-*.src.rpm ./pulseaudio-*.src.rpm
+
  ```
 
 The last command can take a while to execute. Allow 10-15 minutes on a slow machine.
