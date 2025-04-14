@@ -1,9 +1,10 @@
 # General notes
 This process has been tested on the following operating systems:-
 - Fedora 34
-- Fedora 35 (Needs release 0.6)
+- Fedora 35
+- Fedora 41 (Needs pulseaudio to be explicitly installed)
 
-**Pipewire is not directly supported.** You will need to use pulseaudio to get sound in and out of your xrdp sessions.
+Later versions of Fedora use pipewire by default. If your system has pipewire installed rather than pulseaudio, you should not be using this driver - use [this one](/neutrinolabs/pipewire-module-xrdp) instead.
 
 To build the xrdp pulseaudio module, we need access to the `pulseaudio` sources and configuration files. This is because the xrdp pulseaudio module makes use of internal `pulseaudio` interfaces. The simplest known way to obtain all of this is to build `pulseaudio` on the target machine.
 
@@ -53,6 +54,18 @@ The build is made in a sub-directory of `/var/lib/mock`. This can be fairly deep
 <pre>
 find /var/lib/mock -type d -name pulseaudio-\* 2>/dev/null
 <b>/var/lib/mock/fedora-35-x86_64/root/builddir/build/BUILD/pulseaudio-15.0</b>
+</pre>
+
+or maybe:-
+
+<pre>
+$ find /var/lib/mock -type d -name pulseaudio-\* 2>/dev/null
+/var/lib/mock/fedora-41-x86_64/root/builddir/build/BUILD/pulseaudio-17.0-build
+<b>/var/lib/mock/fedora-41-x86_64/root/builddir/build/BUILD/pulseaudio-17.0-build/pulseaudio-17.0</b>
+/var/lib/mock/fedora-41-x86_64/root/builddir/build/BUILD/pulseaudio-17.0-build/BUILDROOT/usr/share/doc/pulseaudio-libs
+/var/lib/mock/fedora-41-x86_64/root/builddir/build/BUILD/pulseaudio-17.0-build/BUILDROOT/usr/share/doc/pulseaudio-libs-devel
+/var/lib/mock/fedora-41-x86_64/root/builddir/build/BUILD/pulseaudio-17.0-build/BUILDROOT/usr/share/licenses/pulseaudio-libs
+/var/lib/mock/fedora-41-x86_64/root/builddir/build/BUILD/pulseaudio-17.0-build/BUILDROOT/usr/src/debug/pulseaudio-17.0-2.fc41.x86_64
 </pre>
 
 Assign this directory to the environment variable `PULSE_DIR`. On your system, this value may well be different:-
