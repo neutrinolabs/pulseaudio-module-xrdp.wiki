@@ -1,3 +1,28 @@
+# Release notes for pulseaudio-module-xrdp v0.9 (202?/??/??)
+
+# General announcements
+
+If you like xrdp, please consider sponsoring or donating to the project. We accept financial contributions through [Open Collective](https://opencollective.com/xrdp-project), and direct donations to individual developers via GitHub Sponsors are also welcome.
+
+## Security fixes
+None
+
+## New features
+None
+
+## Bug fixes
+- The wrapper build script can now be run when $USER contains a dot character (#134 #135)
+
+## Internal changes
+None
+
+## Known issues
+None
+
+## Changes for packagers or developers
+None
+
+-----
 # Release notes for pulseaudio-module-xrdp v0.8 (2025/04/15)
 
 # General announcements
